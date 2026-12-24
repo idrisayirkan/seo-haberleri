@@ -1,0 +1,5 @@
+build/
+ekran/
+.DS_Store
+*.sqlite*
+xcuserdata/
