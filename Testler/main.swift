@@ -15,6 +15,14 @@ dene("Yazar adı ayrılır", Seofomo.yazarsiz("Core Update Preannounced by Barry
 dene("Uydurma sayı atılır", Ozetleyici.dogrula("Google fixed 12 bugs. It took 99 days. Users are", "12 bugs fixed") == "Google fixed 12 bugs.")
 if let c = await Cevirmen() {
     let m = await c.baslik("Introducing the Microsoft Clarity MCP Server") ?? ""
+    let mu = await c.baslik("Google's Mueller Weighs In On SEOs Diners Club Newsletter Debate") ?? ""
+    dene("Kişi ve bülten adı korunur: \(mu)", mu.contains("Mueller") && mu.contains("SEOs Diners Club"))
+    let mc = await c.baslik("Taming the Bots: AI Crawler Management for the Modern SEO") ?? ""
+    dene("Crawl tarama olarak çevrilir: \(mc)", mc.lowercased().contains("tara"))
+    let ms = await c.baslik("The SEOs Diners Club - Issue #147 - Weekly SEO Tips & News") ?? ""
+    dene("Bülten sayısı sorun diye çevrilmez: \(ms)", ms.contains("Sayı #147"))
+    let mv = await c.baslik("Brand SEO: The Low-Hanging Fruit You Are Missing") ?? ""
+    dene("Deyim kelime kelime çevrilmez: \(mv)", !mv.lowercased().contains("meyve"))
     dene("Başka kaynağa Google öznesi eklenmez: \(m)", !m.contains("Google") && m.contains("Microsoft Clarity"))
     let g = await c.baslik("Added a FAQ to the spam policy", googleBelgesi: true) ?? ""
     dene("Google belgesinde özne var: \(g)", g.hasPrefix("Google"))

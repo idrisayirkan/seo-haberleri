@@ -29,11 +29,19 @@ final class Cevirmen {
     func ozet(_ s: String) async -> String? { await cevir(s) }
 
     /// Çevirmenin sık yaptığı küçük hatalar.
-    private static let duzeltmeler = ["özetlemesi": "özeti", "Özetlemesi": "Özeti", "Beyaz tahta cuma": "Whiteboard Friday", "Beyaz Tahta Cuma": "Whiteboard Friday"]
+    private static let duzeltmeler = ["Sorun #": "Sayı #", "sorun #": "sayı #", " bir bir ": " bir ", "özetlemesi": "özeti", "Özetlemesi": "Özeti", "Beyaz tahta cuma": "Whiteboard Friday", "Beyaz Tahta Cuma": "Whiteboard Friday"]
 
     private func cevir(_ ham: String) async -> String? {
         // "1 in 5 visits" yüzde sanılıyor; açık yazılınca doğru çevriliyor.
         let s = ham.replacingOccurrences(of: "\\b1 (?:in|out of) (\\d+)\\b", with: "one out of every $1", options: .regularExpression)
+            // "Crawl" gezinme, tırmanma ya da sürüngen oluyor; SEO'daki karşılığı tarama.
+            .replacingOccurrences(of: "(?<!Common )\\bcrawlers\\b", with: "scanning bots", options: [.regularExpression, .caseInsensitive])
+            .replacingOccurrences(of: "(?<!Common )\\bcrawler\\b", with: "scanning bot", options: [.regularExpression, .caseInsensitive])
+            .replacingOccurrences(of: "\\bcrawl(ing|ed|able)\\b", with: "scann$1", options: [.regularExpression, .caseInsensitive])
+            .replacingOccurrences(of: "(?<!Common )\\bcrawl(s?)\\b(?! budget)", with: "scan$1", options: [.regularExpression, .caseInsensitive])
+            // Deyimler kelime kelime çevrilince anlamsızlaşıyor ("düşük meyve").
+            .replacingOccurrences(of: "low[- ]hanging fruits?", with: "easy opportunities", options: [.regularExpression, .caseInsensitive])
+            .replacingOccurrences(of: "\\bin the wild\\b", with: "in live results", options: [.regularExpression, .caseInsensitive])
         let (sakli, terimler) = Terim.sakla(s)
         if !terimler.isEmpty, let c = try? await oturum.translate(sakli).targetText, let son = Terim.geriKoy(duzelt(c.trimmingCharacters(in: .whitespacesAndNewlines)), terimler) { return son }
         // Terim yoksa ya da işaretler bozulduysa düz çeviri.
@@ -46,7 +54,7 @@ final class Cevirmen {
 /// İngilizce haber başlıklarında Her Kelime Büyük Yazılır ve çeviri bunları özel ad sanır ("Skew Google Ads").
 /// Çeviriden önce özel adlar dışındaki kelimeler küçültülür.
 enum CumleDuzeni {
-    private static let adlar: Set<String> = ["Google", "Bing", "Microsoft", "Meta", "Apple", "Amazon", "Yahoo", "Gemini", "Claude", "Chrome", "Android", "Reddit",
+    private static let adlar: Set<String> = ["Google", "Bing", "Microsoft", "Meta", "Apple", "Amazon", "Yahoo", "Gemini", "Claude", "Chrome", "Android", "Reddit", "Perplexity",
         "Christmas", "Halloween", "Thanksgiving", "Easter", "Doodle", "Europe", "America", "Turkey", "China", "India", "Discover", "English", "French", "German", "Spanish", "European",
         "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
         "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
