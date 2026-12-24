@@ -14,9 +14,10 @@ final class Cevirmen {
         oturum = TranslationSession(installedSource: Self.en, target: Self.tr, preferredStrategy: .highFidelity)
     }
 
-    func baslik(_ s: String) async -> String? {
+    /// googleBelgesi: yalnız Google'ın kendi belge güncellemeleri için; başka kaynakta özne eklemek haberi yanlışlar.
+    func baslik(_ s: String, googleBelgesi: Bool = false) async -> String? {
         // Google belgelerinde özne yazılmaz: "Added a FAQ…" → "ekledim" diye çevrilmesin.
-        if let m = s.wholeMatch(of: #/(Add|Updat|Remov|Clarif[iy]|Port|Consolidat|Mov|Renam|Expand|Document|Introduc|Replac|Chang|Fix|Correct|Simplif[iy]|Publish)(?:ed|ing)( .+)/#) {
+        if googleBelgesi, let m = s.wholeMatch(of: #/(Add|Updat|Remov|Clarif[iy]|Port|Consolidat|Mov|Renam|Expand|Document|Introduc|Replac|Chang|Fix|Correct|Simplif[iy]|Publish)(?:ed|ing)( .+)/#) {
             let kok = String(m.1).lowercased().replacingOccurrences(of: "fy", with: "fi")
             return await baslik("Google \(kok)ed\(m.2)")
         }
@@ -30,7 +31,9 @@ final class Cevirmen {
     /// Çevirmenin sık yaptığı küçük hatalar.
     private static let duzeltmeler = ["özetlemesi": "özeti", "Özetlemesi": "Özeti", "Beyaz tahta cuma": "Whiteboard Friday", "Beyaz Tahta Cuma": "Whiteboard Friday"]
 
-    private func cevir(_ s: String) async -> String? {
+    private func cevir(_ ham: String) async -> String? {
+        // "1 in 5 visits" yüzde sanılıyor; açık yazılınca doğru çevriliyor.
+        let s = ham.replacingOccurrences(of: "\\b1 (?:in|out of) (\\d+)\\b", with: "one out of every $1", options: .regularExpression)
         let (sakli, terimler) = Terim.sakla(s)
         if !terimler.isEmpty, let c = try? await oturum.translate(sakli).targetText, let son = Terim.geriKoy(duzelt(c.trimmingCharacters(in: .whitespacesAndNewlines)), terimler) { return son }
         // Terim yoksa ya da işaretler bozulduysa düz çeviri.

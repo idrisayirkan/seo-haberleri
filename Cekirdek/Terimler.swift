@@ -39,6 +39,7 @@ struct Terim {
         Terim(desen: "query fan-?out", yazim: "query fan-out", sonUnlu: "a", sertBiter: true),
         Terim(desen: "Google Discover", yazim: "Google Discover", sonUnlu: "ı"),
         Terim(desen: "E-E-A-T", yazim: "E-E-A-T", sonUnlu: "i", unluyleBiter: true),
+        Terim(desen: "Microsoft Clarity", yazim: "Microsoft Clarity", sonUnlu: "i", unluyleBiter: true),
         Terim(desen: "MCP", yazim: "MCP", sonUnlu: "e", unluyleBiter: true, harfDuyarli: true),
         Terim(desen: "SERPs?", yazim: "SERP", sonUnlu: "e", sertBiter: true, harfDuyarli: true),
         Terim(desen: "GEO", yazim: "GEO", sonUnlu: "o", unluyleBiter: true, harfDuyarli: true),

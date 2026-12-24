@@ -212,7 +212,9 @@ final class AkisModeli {
         switch url.host() {
         case "hafta": bolum = .hafta; haftaGeri = 0
         case "ozet": bolum = .ozet; ozetGunu = nil
-        case "bulten": bolum = .bulten; bultenKaynagi = Seofomo.kaynakID
+        case "bulten":   // seohaberleri://bulten ya da seohaberleri://bulten/dinersclub
+            bolum = .bulten
+            bultenKaynagi = Self.bultenKaynaklari.first { $0.id == url.lastPathComponent }?.id ?? Seofomo.kaynakID
         case "kisiler": bolum = .kisiler
         case "arsiv":   // seohaberleri://arsiv?ara=kelime — Kestirmeler'den de kullanılabilir
             arama = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "ara" }?.value ?? ""

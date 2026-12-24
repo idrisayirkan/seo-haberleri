@@ -63,7 +63,7 @@ struct Yenileyici {
         guard let c = await Cevirmen() else { return false }
         for (i, h) in liste.enumerated() {
             if Task.isCancelled { return true }
-            let b = h.baslikTR == nil ? await c.baslik(h.baslik) : nil
+            let b = h.baslikTR == nil ? await c.baslik(h.baslik, googleBelgesi: h.kaynakID == "google-belge") : nil
             let o = h.ozetTR == nil && !h.ozet.isEmpty ? await c.ozet(h.ozet) : nil
             if b != nil || o != nil { try? vt.ceviriYaz(h, baslikTR: b, ozetTR: o) }
             if i % 20 == 19 { await ilerleme?(liste.count - i - 1) }

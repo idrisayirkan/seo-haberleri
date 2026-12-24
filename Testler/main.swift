@@ -13,6 +13,14 @@ dene("Cümle düzeni", CumleDuzeni.hazirla("Holiday Gift Orders Skew Google Ads 
 
 dene("Yazar adı ayrılır", Seofomo.yazarsiz("Core Update Preannounced by Barry Schwartz") == "Core Update Preannounced" && Seofomo.yazarsiz("Traffic Down by 20%") == "Traffic Down by 20%")
 dene("Uydurma sayı atılır", Ozetleyici.dogrula("Google fixed 12 bugs. It took 99 days. Users are", "12 bugs fixed") == "Google fixed 12 bugs.")
+if let c = await Cevirmen() {
+    let m = await c.baslik("Introducing the Microsoft Clarity MCP Server") ?? ""
+    dene("Başka kaynağa Google öznesi eklenmez: \(m)", !m.contains("Google") && m.contains("Microsoft Clarity"))
+    let g = await c.baslik("Added a FAQ to the spam policy", googleBelgesi: true) ?? ""
+    dene("Google belgesinde özne var: \(g)", g.hasPrefix("Google"))
+    let b = await c.baslik("Google Analytics Missed the Source of 1 in 5 Visits") ?? ""
+    dene("Oran yüzdeye dönmez: \(b)", !b.contains("%"))
+}
 if CommandLine.arguments.contains("--ozet") {   // SEO_HABERLERI_KLASOR ile arşivin kopyasında çalıştır
     let vt = try Veritabani(), dun = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
     let bas = Date()
